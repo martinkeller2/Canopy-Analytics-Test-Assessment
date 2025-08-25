@@ -22,17 +22,15 @@ module Github
       # Return a list of issues from the response, with each line showing the issue's title, whether it is open or closed,
       # and the date the issue was closed if it is closed, or the date the issue was created if it is open.
       # the issues are sorted by the date they were closed or created, from newest to oldest.
-      
-      response = @client.get("/issues?state=#{state}")
-      issues = JSON.parse(response.body)
+
+      # fetch ALL issues using pagination
+      issues = @client.get_all("/issues", { state: state })
+
+      # sort depending on open/closed
       sorted_issues = issues.sort_by do |issue|
-        if state == 'closed'
-          issue['closed_at']
-        else
-          issue['created_at']
-        end
+        state == 'closed' ? issue['closed_at'] : issue['created_at']
       end.reverse
-      
+
       sorted_issues.each do |issue|
         if issue['state'] == 'closed'
           puts "#{issue['title']} - #{issue['state']} - Closed at: #{issue['closed_at']}"
