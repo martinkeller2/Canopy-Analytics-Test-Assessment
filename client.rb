@@ -23,7 +23,7 @@ module Github
     end
 
       #"I added a get_all method here that handles pagination generically. It loops through pages until GitHub returns an empty array."
-      #"In Processor#issues, I swapped out @client.get with @client.get_all, so now we'll get all issues, not just the first 50."
+      #"In Process#issues, I swapped out @client.get with @client.get_all, so now we'll get all issues, not just the first 50."
       # "I kept the sorting logic exactly as before — by created date for open issues and closed date for closed issues."
       # "This design makes pagination reusable: if later we want PRs, commits, or contributors, we don't rewrite pagination logic — just reuse get_all."
     def get_all(url, params = {})

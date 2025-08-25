@@ -2,7 +2,7 @@ require_relative './client.rb'
 require 'json'
 
 module Github
-  class Processor
+  class Process
     # This class is responsible for processing the response from the Github API.
     # It accepts a client object and stores it as an instance variable.
     # It has a method called `issues` that returns a list of issues from the Github API.
@@ -43,4 +43,8 @@ module Github
 end
 # The URL to make API requests for the IBM organization and the jobs repository
 # would be 'https://api.github.com/repos/ibm/jobs'.
-Github::Processor.new(Github::Client.new(ENV['TOKEN'], ARGV[0])).issues(open: false)
+if __FILE__ == $0
+  client = Github::Client.new(ENV['TOKEN'], ARGV[0])
+  process = Github::Process.new(client)
+  process.issues(open: false)
+end
